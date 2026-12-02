@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Технологиялар әлемі</title>
+    <style>
+      :root {
+        --primary: #1e4b7a;
+        --primary-dark: #143557;
+        --accent: #f4b400;
+        --accent-hover: #dca000;
+        --bg: #f3f6fa;
+        --surface: #ffffff;
+        --surface-alt: #eef3f8;
+        --text: #1f2937;
+        --muted: #5b687a;
+        --border: #dde5ef;
+        --shadow: 0 8px 24px rgba(20, 53, 87, 0.08);
+        --shadow-hover: 0 14px 30px rgba(20, 53, 87, 0.14);
+        --radius: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+
+      header {
+        background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        color: #ffffff;
+        padding: 3.5rem 1.25rem 3rem;
+        text-align: center;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        letter-spacing: -0.02em;
+      }
+
+      header p {
+        margin: 0.75rem auto 0;
+        max-width: 600px;
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .container {
+        max-width: 1020px;
+        margin: 2.5rem auto;
+        padding: 0 1.25rem;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: var(--primary-dark);
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .filter-btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .filter-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #ffffff;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: var(--surface);
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .card.hidden {
+        display: none;
+      }
+
+      .tag {
+        align-self: flex-start;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--primary);
+        background: var(--surface-alt);
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+      }
+
+      .card h3 {
+        color: var(--primary-dark);
+        margin: 0.2rem 0;
+        font-size: 1.15rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .future-box {
+        margin-top: 2.5rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 5px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 1.75rem;
+        box-shadow: var(--shadow);
+      }
+
+      .future-box p {
+        margin: 0.75rem 0 0;
+        color: var(--text);
+      }
+
+      .btn {
+        display: inline-block;
+        background: var(--accent);
+        color: #111827;
+        padding: 0.75rem 1.35rem;
+        text-decoration: none;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-top: 1.25rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .btn:hover {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.75rem 1rem;
+        background: #18222f;
+        color: rgba(255, 255, 255, 0.85);
+        margin-top: 3rem;
+        font-size: 0.9rem;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      dialog {
+        max-width: 520px;
+        width: calc(100% - 2rem);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        color: var(--text);
+      }
+
+      dialog::backdrop {
+        background: rgba(15, 23, 42, 0.55);
+      }
+
+      .dialog-actions {
+        margin-top: 1.25rem;
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Технологиялар әлемі</h1>
+      <p>Заманауи технологиялар, трендтер және болашақ</p>
+    </header>
+
+    <main class="container">
+      <section aria-labelledby="directions-heading">
+        <div class="section-header">
+          <h2 id="directions-heading">Негізгі технологиялық бағыттар</h2>
+          <div class="filters" role="group" aria-label="Бағыттар бойынша сүзгі">
+            <button type="button" class="filter-btn active" data-filter="all">Барлығы</button>
+            <button type="button" class="filter-btn" data-filter="software">Бағдарлама мен дерек</button>
+            <button type="button" class="filter-btn" data-filter="infra">Инфрақұрылым мен қауіпсіздік</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card" data-category="software">
+            <span class="tag">AI &amp; ML</span>
+            <h3>Жасанды интеллект (AI)</h3>
+            <p>Деректерді талдау, мәтін/сурет жасау, автоматтандыру және интеллектуалды жүйелер.</p>
+          </article>
+          <article class="card" data-category="software">
+            <span class="tag">Web</span>
+            <h3>Веб-технологиялар</h3>
+            <p>Сайттар, веб-қосымшалар, фронтенд пен бэкенд, деплой және хостинг.</p>
+          </article>
+          <article class="card" data-category="software">
+            <span class="tag">Data</span>
+            <h3>Деректер және аналитика</h3>
+            <p>Дерекқорлар, SQL, дашбордтар, бизнес-аналитика және деректерді визуалдау.</p>
+          </article>
+          <article class="card" data-category="infra">
+            <span class="tag">Mobile &amp; IoT</span>
+            <h3>Мобильді және IoT</h3>
+            <p>Мобильді қосымшалар, ақылды құрылғылар, сенсорлар және интернет заттары.</p>
+          </article>
+          <article class="card" data-category="infra">
+            <span class="tag">Cloud &amp; DevOps</span>
+            <h3>Бұлттық инфрақұрылым</h3>
+            <p>Docker, Kubernetes, CI/CD, бұлтты платформалар және DevOps.</p>
+          </article>
+          <article class="card" data-category="infra">
+            <span class="tag">Security</span>
+            <h3>Киберқауіпсіздік</h3>
+            <p>Деректерді қорғау, аутентификация, шабуылдардан қорғану және тұрақтылық.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="future-box" aria-labelledby="future-heading">
+        <h2 id="future-heading">Болашақтың технологиялары</h2>
+        <p>Блокчейн, Web3, кванттық есептеулер, Edge Computing және энергияны үнемдейтін технологиялар — алдағы онжылдықтағы негізгі трендтер.</p>
+        <button type="button" class="btn" id="open-modal-btn">Толығырақ оқу</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; <span id="year">2026</span> Технологиялар әлемі. Барлық құқықтар қорғалған.</p>
+    </footer>
+
+    <dialog id="future-dialog">
+      <h3>Болашақ трендтеріне шолу</h3>
+      <p>Кванттық есептеулер күрделі модельдеуді жылдамдатады, Edge Computing деректерді құрылғыға жақын өңдейді, ал жасыл энергия инфрақұрылымның тұрақтылығын арттырады.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="close-modal-btn">Жабу</button>
+      </div>
+    </dialog>
+
+    <script>
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          cards.forEach((card) => {
+            const matches = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+
+      const dialog = document.getElementById('future-dialog');
+      document.getElementById('open-modal-btn').addEventListener('click', () => dialog.showModal());
+      document.getElementById('close-modal-btn').addEventListener('click', () => dialog.close());
+    </script>
+  </body>
+</html>
